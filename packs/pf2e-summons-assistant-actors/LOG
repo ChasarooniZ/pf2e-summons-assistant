@@ -1,3 +1,15 @@
-2026/10/18-16:40:54.378 d0dc Recovering log #1475
-2026/10/18-16:40:54.538 d0dc Delete type=0 #1475
-2026/10/18-16:40:54.539 d0dc Delete type=3 #1473
+2026/12/01-14:36:25.669 5098 Recovering log #1621
+2026/12/01-14:36:25.857 5098 Delete type=0 #1621
+2026/12/01-14:36:25.857 5098 Delete type=3 #1619
+2026/12/01-14:36:26.098 c120 Level-0 table #1625: started
+2026/12/01-14:36:26.223 c120 Level-0 table #1625: 220760 bytes OK
+2026/12/01-14:36:26.286 c120 Delete type=0 #1623
+2026/12/01-14:36:26.287 c120 Manual compaction at level-0 from '!actors!03gFpid5kBiI3vXS' @ 72057594037927935 : 1 .. '!folders!vbIrzVZPMTgmlUMs' @ 0 : 0; will stop at '!actors.items!ciBiOxutMrgjH6bH.ynO0YI1gIlDkhPBK' @ 16020 : 1
+2026/12/01-14:36:26.287 c120 Compacting 2@0 + 1@1 files
+2026/12/01-14:36:26.329 c120 Generated table #1626@0: 255 keys, 220760 bytes
+2026/12/01-14:36:26.329 c120 Compacted 2@0 + 1@1 files => 220760 bytes
+2026/12/01-14:36:26.407 c120 compacted to: files[ 0 1 0 0 0 0 0 ]
+2026/12/01-14:36:26.408 c120 Delete type=2 #1484
+2026/12/01-14:36:26.408 c120 Delete type=2 #1620
+2026/12/01-14:36:26.409 c120 Delete type=2 #1625
+2026/12/01-14:36:26.410 c120 Manual compaction at level-0 from '!actors.items!ciBiOxutMrgjH6bH.ynO0YI1gIlDkhPBK' @ 16020 : 1 .. '!folders!vbIrzVZPMTgmlUMs' @ 0 : 0; will stop at (end)

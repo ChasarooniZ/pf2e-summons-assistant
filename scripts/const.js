@@ -53,6 +53,7 @@ export const SOURCES = {
       "Compendium.pf2e.actionspf2e.Item.Ce9vzE3XWn0u5NcL",
     DRAGON_TURRET: "Compendium.pf2e.spells-srd.Item.eAOClJ1KRSPik8SX",
     DUPLICATE_FOE: "Compendium.pf2e.spells-srd.Item.73rToy0v5Ra9NvL6",
+    EMBER_DOPPELGANGER: "Compendium.pf2e.spells-srd.Item.Vsy8RWuTrdIVDVSm",
     FLOATING_FLAME: "Compendium.pf2e.spells-srd.Item.2ZdHjnpEQJuqOYSG",
     HEALING_WELL: "Compendium.pf2e.spells-srd.Item.CzjQtkRuRlzRvwzg",
     HORDE_OF_UNDERLINGS: "Compendium.pf2e.spells-srd.Item.y5amezSt82FYu9HG",
@@ -174,6 +175,7 @@ export const CREATURES = {
       "Compendium.pf2e-summons-assistant.pf2e-summons-assistant-actors.Actor.5pPl44PJyTu14aZM",
     WOOD: "Compendium.pf2e-summons-assistant.pf2e-summons-assistant-actors.Actor.y1WKpar1MIgAN45Y",
   },
+  EMBER_DOPPELGANGER: "Compendium.pf2e-summons-assistant.pf2e-summons-assistant-actors.Actor.aa7bm2V5MnO4585K",
   FLOATING_FLAME:
     "Compendium.pf2e-summons-assistant.pf2e-summons-assistant-actors.Actor.HOq9yGxQLhhZcEAP",
   FLUXWRAITH:

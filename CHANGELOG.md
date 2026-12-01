@@ -1,5 +1,10 @@
 ## Unreleased
 
+## 2.21.0
+
+- **New**
+  - Added Support for:
+    - `Ember Doppelgänger`
 - **Updated**
   - `Thralls` - Added Icons for each damage type to improve `PF2e HUD` usability
   - Fixed issue with `Thrall Charge` setting and localization (🐛 @Sant1FG)
@@ -8,7 +13,7 @@
 
 - **Updated**
   - Added missing `Mindless` and `Thrall` traits from Thralls (🐛 @NidomeUK)
-  - Disabled Flaanking on many of the summons including `Wall of Thorns` (🐛 @MothMariner)
+  - Disabled Flanking on many of the summons including `Wall of Thorns` (🐛 @MothMariner)
 
 ## 2.20.5
 
