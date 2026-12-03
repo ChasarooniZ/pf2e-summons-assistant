@@ -1,8 +1,12 @@
 ## Unreleased
 
+## 2.21.2
+
+- Fixed bug causing Thrall summon to fail if Summoning token is webm (🐛 @authorlogsdontg-oss)
+
 ## 2.21.1
 
-- Fixed bug causing `Thralls` to not auto delete when time is passed and thye are summoned by a player
+- Fixed bug causing `Thralls` to not auto delete when time is passed and they are summoned by a player (🐛 @authormichaelkedar )
 
 ## 2.21.0
 

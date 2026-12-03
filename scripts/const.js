@@ -175,7 +175,8 @@ export const CREATURES = {
       "Compendium.pf2e-summons-assistant.pf2e-summons-assistant-actors.Actor.5pPl44PJyTu14aZM",
     WOOD: "Compendium.pf2e-summons-assistant.pf2e-summons-assistant-actors.Actor.y1WKpar1MIgAN45Y",
   },
-  EMBER_DOPPELGANGER: "Compendium.pf2e-summons-assistant.pf2e-summons-assistant-actors.Actor.aa7bm2V5MnO4585K",
+  EMBER_DOPPELGANGER:
+    "Compendium.pf2e-summons-assistant.pf2e-summons-assistant-actors.Actor.aa7bm2V5MnO4585K",
   FLOATING_FLAME:
     "Compendium.pf2e-summons-assistant.pf2e-summons-assistant-actors.Actor.HOq9yGxQLhhZcEAP",
   FLUXWRAITH:
@@ -521,7 +522,9 @@ export const EFFECTS = {
       },
       slug: "effect-summons-owner",
     },
-    img: imagePath,
+    img: imagePath?.endsWith("webm")
+      ? "icons/magic/control/control-influence-puppet.webp"
+      : imagePath,
   }),
   DUPLICATE_FOE: (isFail) => ({
     name: game.i18n.localize(
