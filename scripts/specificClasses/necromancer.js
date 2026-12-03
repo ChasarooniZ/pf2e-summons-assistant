@@ -481,7 +481,8 @@ async function autoDeleteThrall(effect, info) {
   if (!game.user.isGM) return;
   if (effect.rollOptionSlug !== "thrall-expiration-date") return;
 
-  const tokDoc = info?.parent?.parent;
+  const tokDoc =
+    info?.parent?.parent ?? info?.parent?.getActiveTokens()?.[0]?.document;
   return await tokDoc.delete();
 }
 
