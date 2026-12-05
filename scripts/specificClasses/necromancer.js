@@ -112,6 +112,7 @@ export function setNecromancerHooks() {
       const target = game.user.targets.first();
       if (target?.isOwner) {
         const effect = await fromUuid(EFFECTS.NECROMANCER.THRALL_CHARGE);
+        effect.system.level.value = message?.item?.rank ?? 1;
         await target.actor.createEmbeddedDocuments("Item", [effect]);
       }
     }

@@ -1,5 +1,9 @@
 ## Unreleased
 
+## 2.21.4
+
+- Modified `Thrall Charge` setting to use the rank of the item (🐛 @Sant1FG)
+
 ## 2.21.3
 
 - Fix Illusory Creature not working due to variable misname
