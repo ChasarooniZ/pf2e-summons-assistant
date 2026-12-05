@@ -867,7 +867,7 @@ const handlers = {
           },
           crosshairParameters: {
             texture: getTokenDocumentTexture(actor?.prototypeToken),
-            textureScale: token?.texture?.scaleX ?? 1,
+            textureScale: actor?.prototypeToken?.texture?.scaleX ?? 1,
             distance: (actor?.prototypeToken.height * canvas.grid.distance) / 2,
           },
           itemsToAdd: [EFFECTS.RULE_EFFECT([RULE_ELEMENTS.SPELL_DC_FLAG])],

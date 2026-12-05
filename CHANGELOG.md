@@ -1,5 +1,9 @@
 ## Unreleased
 
+## 2.21.3
+
+- Fix Illusory Creature not working due to variable misname
+
 ## 2.21.2
 
 - Fixed bug causing Thrall summon to fail if Summoning token is webm (🐛 @authorlogsdontg-oss)
