@@ -134,7 +134,7 @@ export function setNecromancerHooks() {
 }
 
 function isThrall(actor) {
-  return actor?.flags?.pf2e?.rollOptions?.all?.["self:trait:thrall"];
+  return actor?.flags?.system?.rollOptions?.all?.["self:trait:thrall"];
 }
 
 function bloodFascinationMessage(thrallActor) {
