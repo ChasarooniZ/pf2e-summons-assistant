@@ -40,6 +40,7 @@ $(document).on("click", ".living-graveyard-move-yes", async function () {
       rank: spellRank,
       summonerLevel: summonerActor.level,
       duration: durationInfo,
+      ignoreDialogue: true,
     };
 
     const summonDetailsGroup = getSpecificSummonDetails(
@@ -48,7 +49,7 @@ $(document).on("click", ".living-graveyard-move-yes", async function () {
     );
 
     for (const summonDetails of summonDetailsGroup) {
-      summonDetails.amount = 3;
+      summonDetails.amount = 5;
     }
 
     await summon({
@@ -80,7 +81,7 @@ export function setNecromancerHooks() {
     const actor = message?.actor;
     if (
       actor?.rollOptions?.all?.["feat:become-as-spirit"] &&
-      isValidMessageContext(message?.flags?.pf2e?.context?.type)
+      isValidMessageContext(message?.flags?.system?.context?.type)
     ) {
       const item = message?.item;
       if (DESTROY_THRALL_SLUGS.has(item?.slug)) {

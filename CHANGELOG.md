@@ -1,5 +1,11 @@
 ## Unreleased
 
+## 2.21.5
+
+- **Updated**
+  - (💻 @Suldrun45) Fix some flags to improve cross system compatability with Sf2e
+  - (🐛 @Suldrun45) Fix for `Living Graveyard` special support
+
 ## 2.21.4
 
 - Modified `Thrall Charge` setting to use the rank of the item (🐛 @Sant1FG)

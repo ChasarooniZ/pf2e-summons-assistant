@@ -147,7 +147,7 @@ Hooks.once("ready", async () => {
 			);
 			if (
 				spellRelevantInfo
-				&& chatMessage?.flags?.pf2e?.context?.options?.includes(
+				&& chatMessage?.flags?.system?.context?.options?.includes(
 					"spellshape:reach-spell",
 				)
 			) {
