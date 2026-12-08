@@ -358,6 +358,7 @@ export async function cloneToKeepDialog(
     userToQuery,
     "input",
     {
+      classes: [MODULE_ID],
       window: {
         title,
       },

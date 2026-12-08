@@ -51,6 +51,7 @@ export const SOURCES = {
     CALL_URSINE_ALLY: "Compendium.pf2e.feats-srd.Item.kYYB7ziQZjlgQWWu",
     CHANNEL_DRACONIC_ESSENCE:
       "Compendium.pf2e.actionspf2e.Item.Ce9vzE3XWn0u5NcL",
+    CONTAINMENT: "Compendium.pf2e.spells-srd.Item.qJQADktwD0x8kLAy",
     DRAGON_TURRET: "Compendium.pf2e.spells-srd.Item.eAOClJ1KRSPik8SX",
     DUPLICATE_FOE: "Compendium.pf2e.spells-srd.Item.73rToy0v5Ra9NvL6",
     EMBER_DOPPELGANGER: "Compendium.pf2e.spells-srd.Item.Vsy8RWuTrdIVDVSm",
@@ -158,6 +159,8 @@ export const CREATURES = {
     PLANTED_BANNER:
       "Compendium.pf2e-summons-assistant.pf2e-summons-assistant-actors.Actor.D8gtAM19NQKqbBfW",
   },
+  CONTAINMENT:
+    "Compendium.pf2e-summons-assistant.pf2e-summons-assistant-actors.Actor.KIKM2fAnKo1S3pey",
   DRACONIC_ESSENCE:
     "Compendium.pf2e-summons-assistant.pf2e-summons-assistant-actors.Actor.4PAXYKGTh9bJWnAU",
   DRAGON_TURRET:

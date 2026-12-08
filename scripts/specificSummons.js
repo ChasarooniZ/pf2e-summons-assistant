@@ -3,6 +3,7 @@ import {
   ALT_ART,
   CREATURES,
   EFFECTS,
+  MODULE_ID,
   RULE_ELEMENTS,
   SIZES,
   SOURCES,
@@ -96,6 +97,7 @@ function getSummonHandlers() {
     [SOURCES.MISC.CHANNEL_DRACONIC_ESSENCE]:
       handlers.misc.handleChannelDraconicEssence,
     [SOURCES.MISC.CALL_URSINE_ALLY]: handlers.misc.handleCallUrsineAlly,
+    [SOURCES.MISC.CONTAINMENT]: handlers.misc.handleContainment,
     [SOURCES.MISC.DRAGON_TURRET]: handlers.misc.handleDragonTurret,
     [SOURCES.MISC.DUPLICATE_FOE]: handlers.misc.handleDuplicateFoe,
     [SOURCES.MISC.EMBER_DOPPELGANGER]: handlers.misc.handleEmberDoppelganger,
@@ -462,6 +464,75 @@ const handlers = {
         return [{ specific_uuids: [CREATURES.CAVE_BEAR], rank: 6 }];
       }
     },
+    handlehandleContainment: async (data) => {
+      const token = await fromUuid(data.targetTokenUUID);
+
+      if (token) {
+        const result = data.ignoreDialogue
+          ? { choice: "one" }
+          : await foundry.applications.api.DialogV2.input({
+              classes: [MODULE_ID],
+              window: {
+                title: "pf2e-summons-assistant.dialog.containment.title",
+                icon: "fa-solid fa-hat-wizard",
+              },
+              content: `
+              <label><input type="radio" name="choice" value="cs" checked> ${game.i18n.format("pf2e-summons-assistant.dialog.containment.options.cs")}</label>
+              <label><input type="radio" name="choice" value="s" checked> ${game.i18n.format("pf2e-summons-assistant.dialog.containment.options.s")}</label>
+              <label><input type="radio" name="choice" value="f" checked> ${game.i18n.format("pf2e-summons-assistant.dialog.containment.options.f")}</label>
+            `,
+              ok: {
+                label: "Select",
+              },
+            });
+
+        const outcome = result?.choice;
+        if (outcome === "cs") {
+          return null;
+        }
+        const imgPath = Sequencer.Database.getEntry(
+          "jb2a.wall_of_force.sphere.grey",
+        );
+
+        if (!imgPath) {
+          return null;
+        }
+
+        return [
+          {
+            specific_uuids: [CREATURES.CONTAINMENT],
+            noDefaultTraits: true,
+            rank: data.rank,
+            modifications: {
+              "system.traits.size.value":
+                token?.actor?.system?.traits?.size?.value,
+              "system.details.level.value": data.rank,
+              "prototypeToken.texture.src": imgPath,
+              "system.attributes.hp.max":
+                outcome === "f"
+                  ? 40 + (data.rank - 4) * 15
+                  : 10 + (data.rank - 4) * 5,
+              "system.attributes.hp.value":
+                outcome === "f"
+                  ? 40 + (data.rank - 4) * 15
+                  : 10 + (data.rank - 4) * 5,
+            },
+            crosshairParameters: {
+              distance:
+                (token?.actor?.prototypeToken?.width * canvas.grid.distance) /
+                2,
+              snap: {
+                position:
+                  token?.actor?.prototypeToken?.width % 2 === 1
+                    ? CONST.GRID_SNAPPING_MODES.CENTER
+                    : CONST.GRID_SNAPPING_MODES.VERTEX,
+              },
+            },
+          },
+        ];
+      }
+      return null;
+    },
     handleChannelDraconicEssence: (data) => {
       const token = canvas.tokens.placeables.find(
         (t) => t?.actor?.id === data.summonerActorId,
@@ -495,6 +566,7 @@ const handlers = {
         const isFail = data.ignoreDialogue
           ? true
           : await foundry.applications.api.DialogV2.confirm({
+              classes: [MODULE_ID],
               content: game.i18n.localize(
                 "pf2e-summons-assistant.dialog.duplicate-foe",
               ),
@@ -615,6 +687,7 @@ const handlers = {
         data?.ignoreDialogue
           ? { choice: "bludgeoning" }
           : await foundry.applications.api.DialogV2.input({
+              classes: [MODULE_ID],
               window: {
                 title:
                   "pf2e-summons-assistant.dialog.horde-of-underlings.title",
@@ -636,6 +709,7 @@ const handlers = {
         data?.ignoreDialogue
           ? { choice: "med" }
           : await foundry.applications.api.DialogV2.input({
+              classes: [MODULE_ID],
               window: {
                 title:
                   "pf2e-summons-assistant.dialog.horde-of-underlings.title",
@@ -696,6 +770,7 @@ const handlers = {
       let doSummon = true;
       if (!data.ignoreDialogue && hasNoTargets()) {
         doSummon = await foundry.applications.api.DialogV2.confirm({
+          classes: [MODULE_ID],
           window: {
             title: game.i18n.localize(
               "pf2e-summons-assistant.dialog.light.title",
@@ -961,6 +1036,7 @@ const handlers = {
       const isInvisible = data.ignoreDialogue
         ? false
         : await foundry.applications.api.DialogV2.confirm({
+            classes: [MODULE_ID],
             content: game.i18n.localize(
               "pf2e-summons-assistant.dialog.telekinetic-hand",
             ),
@@ -1189,7 +1265,8 @@ const handlers = {
       const type = data.ignoreDialogue
         ? "line"
         : await foundry.applications.api.DialogV2.wait({
-            window: { title: "Wall of Ice" },
+            classes: [MODULE_ID],
+            window: { title: "Wall of Ice", icon: "fa-solid fa-hat-wizard" },
             content: await TextEditor.enrichHTML(
               `<p>${game.i18n.localize("pf2e-summons-assistant.dialog.choose-type-of")} @UUID[${SOURCES.WALL.WALL_OF_ICE}]</p>`,
             ),
@@ -1253,7 +1330,8 @@ const handlers = {
       const type = data.ignoreDialogue
         ? "line"
         : await foundry.applications.api.DialogV2.wait({
-            window: { title: "Wall of Fire" },
+            classes: [MODULE_ID],
+            window: { title: "Wall of Fire", icon: "fa-solid fa-hat-wizard" },
             content: await TextEditor.enrichHTML(
               `<p>${game.i18n.localize("pf2e-summons-assistant.dialog.choose-type-of")} @UUID[${SOURCES.WALL.WALL_OF_FIRE}]</p>`,
             ),
@@ -1307,7 +1385,8 @@ const handlers = {
       const type = data.ignoreDialogue
         ? "mouth"
         : await foundry.applications.api.DialogV2.wait({
-            window: { title: "Wall of Flesh" },
+            classes: [MODULE_ID],
+            window: { title: "Wall of Flesh", icon: "fa-solid fa-hat-wizard" },
             content: await TextEditor.enrichHTML(
               `<p>${game.i18n.localize("pf2e-summons-assistant.dialog.choose-type-of")} @UUID[${SOURCES.WALL.WALL_OF_FLESH}]</p>`,
             ),
@@ -1575,6 +1654,7 @@ const handlers = {
       const result = data.ignoreDialogue
         ? { choice: "one" }
         : await foundry.applications.api.DialogV2.input({
+            classes: [MODULE_ID],
             window: {
               title: "pf2e-summons-assistant.dialog.create-thrall.title",
               icon: "fa-solid fa-hat-wizard",

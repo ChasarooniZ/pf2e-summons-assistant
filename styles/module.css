@@ -1,23 +1,27 @@
 .summons-item-container {
-	display: flex;
-	flex-direction: column;
-	gap: 8px;
-	max-height: 400px;
-	overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 400px;
+  overflow-y: auto;
 }
 
 .summon-token-item {
-	display: flex;
-	align-items: center;
-	cursor: pointer;
-	padding: 5px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  padding: 5px;
 
-	img {
-		width: 50px;
-		height: 50px;
-	}
+  img {
+    width: 50px;
+    height: 50px;
+  }
 
-	span {
-		flex: 1;
-	}
+  span {
+    flex: 1;
+  }
+}
+
+dialog.pf2e-summons-assistant .window-header {
+  background: (var(--color-header-background), #00a1ff40);
 }

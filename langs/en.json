@@ -132,6 +132,14 @@
           "descending": "(Descending)"
         }
       },
+      "containment": {
+        "title": "Containment (Degree of Success)",
+        "options": {
+          "cs": "Critical Success. Cancel Summon",
+          "s": "Success. Less HP",
+          "f": "Failure / Willing Creature. Normal Summon"
+        }
+      },
       "dancing-weapon": {
         "choose": "Choose Weapon",
         "title": "Choose your Dancing Blade",
