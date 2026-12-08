@@ -1,12 +1,17 @@
 ## Unreleased
 
-- **Updated**
-  - (💻 @Suldrun45) Fix some flags to improve cross system compatability with Sf2e
-  - (🐛 @Suldrun45) Fix for `Living Graveyard` special support
+## 2.22.0
+
+- **New**
+  - Added Support for:
+    - `Ember Doppelgänger`
 
 ## 2.21.4
 
-- Modified `Thrall Charge` setting to use the rank of the item (🐛 @Sant1FG)
+- **Updated**
+  - (💻 @Suldrun45) Fix some flags to improve cross system compatability with Sf2e
+  - (🐛 @Suldrun45) Fix for `Living Graveyard` special support
+  - Modified `Thrall Charge` setting to use the rank of the item (🐛 @Sant1FG)
 
 ## 2.21.3
 
