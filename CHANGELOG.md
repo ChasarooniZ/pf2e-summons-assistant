@@ -4,7 +4,9 @@
 
 - **New**
   - Added Support for:
-    - `Ember Doppelgänger`
+    - `Containment` - Art Requires `JB2a`
+- **Updated**
+  - Fixed bug causing all summons to fail introduced in `2.21.4`
 
 ## 2.21.4
 

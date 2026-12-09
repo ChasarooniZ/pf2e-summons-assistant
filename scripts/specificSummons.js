@@ -464,7 +464,7 @@ const handlers = {
         return [{ specific_uuids: [CREATURES.CAVE_BEAR], rank: 6 }];
       }
     },
-    handlehandleContainment: async (data) => {
+    handleContainment: async (data) => {
       const token = await fromUuid(data.targetTokenUUID);
 
       if (token) {
@@ -492,7 +492,7 @@ const handlers = {
         }
         const imgPath = Sequencer.Database.getEntry(
           "jb2a.wall_of_force.sphere.grey",
-        );
+        )?.file;
 
         if (!imgPath) {
           return null;
@@ -517,6 +517,9 @@ const handlers = {
                   ? 40 + (data.rank - 4) * 15
                   : 10 + (data.rank - 4) * 5,
             },
+            tokenModifications: {
+              sort: 9999,
+            },
             crosshairParameters: {
               distance:
                 (token?.actor?.prototypeToken?.width * canvas.grid.distance) /
@@ -526,6 +529,16 @@ const handlers = {
                   token?.actor?.prototypeToken?.width % 2 === 1
                     ? CONST.GRID_SNAPPING_MODES.CENTER
                     : CONST.GRID_SNAPPING_MODES.VERTEX,
+              },
+              label: {
+                text: game.i18n.localize(
+                  "pf2e-summons-assistant.display-text.containment",
+                ),
+              },
+              location: {
+                obj: token,
+                limitMaxRange: 1,
+                showRange: true,
               },
             },
           },

@@ -207,6 +207,7 @@
         "place-double": "Left Click to place your Wooden Double",
         "step": "Choose where to Step to"
       },
+      "containment": "Left Click to place the Containtment",
       "wall": {
         "start-point": "Select the start point of your wall"
       },
