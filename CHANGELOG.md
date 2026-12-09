@@ -1,5 +1,10 @@
 ## Unreleased
 
+## 2.22.1
+
+- **Updated**
+  - Modified `Thrall Charge` setting to use the rank of the item (💻 @Sant1FG)
+
 ## 2.22.0
 
 - **New**
